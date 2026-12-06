@@ -3,13 +3,14 @@
 [![PyPI](https://img.shields.io/pypi/v/quatron-tokenizer.svg)](https://pypi.org/project/quatron-tokenizer/)
 [![crates.io](https://img.shields.io/crates/v/quatron-core.svg)](https://crates.io/crates/quatron-core)
 [![CLI](https://img.shields.io/crates/v/quatron-cli.svg?label=quatron-cli)](https://crates.io/crates/quatron-cli)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-QuatronTokenizer-yellow.svg)](https://huggingface.co/muhamedsahin/QuatronTokenizer)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-%3E%3D3.11-blue.svg)](https://pypi.org/project/quatron-tokenizer/)
 [![Rust](https://img.shields.io/badge/rust-1.87%2B-orange.svg)](https://crates.io/crates/quatron-core)
 
 **QuatronTokenizer** unifies three domain-specialized, 100% byte-lossless engines — **KoktenV2** *(Turkish morphology, 19 UD channels)*, **CodexTokenizer** *(22-language source code, shell, and LaTeX-Math with single-digit arithmetic separation, 14 channels)*, and **EnglishTokenizer** *(`en-seg-v1` root/affix BPE, 11 channels)* — into **one zero-copy, strictly causal Rust + Python tokenizer**.
 
-- **Ready for Production & Research:** Available on **[PyPI (`quatron-tokenizer`)](https://pypi.org/project/quatron-tokenizer/)** and **[crates.io (`quatron-core`, `quatron-cli`)](https://crates.io/crates/quatron-core)**, verified natively on **Linux** and **Windows**.
+- **Ready for Production & Research:** Available on **[PyPI (`quatron-tokenizer`)](https://pypi.org/project/quatron-tokenizer/)**, **[crates.io (`quatron-core`, `quatron-cli`)](https://crates.io/crates/quatron-core)**, and **[Hugging Face (`muhamedsahin/QuatronTokenizer`)](https://huggingface.co/muhamedsahin/QuatronTokenizer)**, verified natively on **Linux** and **Windows**.
 - **128-Aligned Unified Vocabularies:** `65,536`, `81,920` *(default)*, and `97,920` tokens with shared `[0, 16)` controls, `[16, 272)` byte fallback, and single-token `<think>` / `</think>` boundaries.
 - **20 Unified Causal Channels (`available_at <= t`):** Fixed-width `20 × uint8` value + status conditioning rows for FiLM-equipped Transformers with zero future leakage.
 - **Zero-Copy Python (`PyO3` + `abi3`):** Direct `numpy.asarray(...)` views via the Python Buffer Protocol and GIL-released `rayon` batch encoding.
