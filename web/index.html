@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuatronTokenizer — İnteraktif Tokenizer & 20-Kanal İnceleyici</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121932;
+      --panel-2: #182142;
+      --border: #283563;
+      --text: #e9eefc;
+      --muted: #98a6cf;
+      --tr: #10b981;
+      --en: #38bdf8;
+      --code: #a78bfa;
+      --math: #fb7185;
+      --special: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #17224b 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #60a5fa, #34d399, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    select, button, label.chk {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    label.chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .preset-btn {
+      background: rgba(24, 33, 66, 0.85);
+      border: 1px solid var(--border);
+      color: #cbd5f5;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .preset-btn:hover {
+      border-color: #60a5fa;
+      color: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 18px;
+    }
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: rgba(18, 25, 50, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      background: #0d1328;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+    textarea:focus { border-color: #60a5fa; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    @media (max-width: 640px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .stat .k {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat .v {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+    .tokens-box {
+      background: #0d1328;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      min-height: 170px;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 6px;
+      line-height: 1.4;
+    }
+    .tok {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.86rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.12s ease;
+      white-space: pre;
+    }
+    .tok:hover { transform: translateY(-1px); }
+    .tok.active {
+      outline: 2px solid #fff;
+      transform: translateY(-1px);
+    }
+    .tok .tid {
+      font-size: 0.68rem;
+      opacity: 0.72;
+    }
+    .dom-0 { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); color: #a7f3d0; }
+    .dom-1 { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.45); color: #bae6fd; }
+    .dom-2 { background: rgba(167, 139, 250, 0.18); border-color: rgba(167, 139, 250, 0.48); color: #ddd6fe; }
+    .dom-3 { background: rgba(251, 113, 133, 0.18); border-color: rgba(251, 113, 133, 0.48); color: #fecdd3; }
+    .dom-special { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.55); color: #fde68a; }
+
+    .inspector-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .inspector-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .meta-line {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      word-break: break-all;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    th, td {
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(40, 53, 99, 0.65);
+      text-align: left;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+    }
+    .st-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .st-0 { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .st-1 { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .st-2 { background: rgba(251, 113, 133, 0.2); color: #fda4af; }
+    .st-3 { background: rgba(148, 163, 184, 0.15); color: #94a3b8; }
+    .st-4 { background: rgba(167, 139, 250, 0.2); color: #c4b5fd; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>QuatronTokenizer Playground</h1>
+        <p>Türkçe (KoktenV2) · İngilizce · 22 Dil Kod &amp; LaTeX Math · 20 Nedensel Kanal</p>
+      </div>
+      <div class="controls">
+        <select id="target">
+          <option value="65536">Sözlük: 65,536 (V3-Core/Test)</option>
+          <option value="81920" selected>Sözlük: 81,920 (Varsayılan)</option>
+          <option value="97920">Sözlük: 97,920</option>
+        </select>
+        <select id="domain">
+          <option value="auto" selected>Rota: auto (Nedensel)</option>
+          <option value="tr">Rota: tr (KoktenV2)</option>
+          <option value="en">Rota: en (English)</option>
+          <option value="python">Rota: python</option>
+          <option value="rust">Rota: rust</option>
+          <option value="math">Rota: math (LaTeX)</option>
+        </select>
+        <label class="chk"><input type="checkbox" id="bos" /> BOS</label>
+        <label class="chk"><input type="checkbox" id="eos" /> EOS</label>
+      </div>
+    </header>
+
+    <div class="presets">
+      <button class="preset-btn" data-preset="mixed">Karışık TR+EN+Kod+Math</button>
+      <button class="preset-btn" data-preset="tr">Türkçe Morfoloji</button>
+      <button class="preset-btn" data-preset="math">LaTeX &amp; Tek Basamak Sayı</button>
+      <button class="preset-btn" data-preset="code">Python &amp; Rust</button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div class="card" style="margin-bottom: 16px;">
+          <textarea id="inputText" spellcheck="false"><think>Adım adım çözelim.</think>
+Merhaba dünya! Türkiye'deki geliştiriciler gözlükçülerimizden kitap aldı.
+Zero-copy routing keeps overhead minimal.
+```python
+def add(a: int, b: int) -> int:
+    return a + b
+```
+Formül: $$\frac{1}{2} + 12345$$</textarea>
+
+          <div class="stats">
+            <div class="stat"><div class="k">Token</div><div class="v" id="stTokens">-</div></div>
+            <div class="stat"><div class="k">UTF-8 Bayt</div><div class="v" id="stBytes">-</div></div>
+            <div class="stat"><div class="k">Bayt / Token</div><div class="v" id="stRatio">-</div></div>
+            <div class="stat"><div class="k">Kayıpsızlık</div><div class="v" id="stLossless">-</div></div>
+          </div>
+
+          <div class="legend">
+            <span><i class="dot" style="background:var(--tr)"></i>Türkçe (TR)</span>
+            <span><i class="dot" style="background:var(--en)"></i>İngilizce (EN)</span>
+            <span><i class="dot" style="background:var(--code)"></i>Kod (Codex)</span>
+            <span><i class="dot" style="background:var(--math)"></i>Matematik</span>
+            <span><i class="dot" style="background:var(--special)"></i>Kontrol / &lt;think&gt;</span>
+          </div>
+
+          <div class="tokens-box" id="tokensBox"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="inspector-head">
+          <h2>20 Nedensel Kanal İnceleyici</h2>
+          <span id="inspIdx" style="color:var(--muted);font-size:0.82rem;">Bir token seç</span>
+        </div>
+        <div class="meta-line" id="inspMeta">Token üzerine tıklayarak 20 FiLM kanalını ve durum kodunu gör.</div>
+        <div style="max-height: 470px; overflow: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Kanal</th>
+                <th>Değer</th>
+                <th>Durum</th>
+              </tr>
+            </thead>
+            <tbody id="chanBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRESETS = {
+      mixed: `<think>Adım adım çözelim.</think>\nMerhaba dünya! Türkiye'deki geliştiriciler gözlükçülerimizden kitap aldı.\nZero-copy routing keeps overhead minimal.\n\`\`\`python\ndef add(a: int, b: int) -> int:\n    return a + b\n\`\`\`\nFormül: $$\\frac{1}{2} + 12345$$`,
+      tr: `Gözlükçülerimizden aldığımız kitapları okuyamayanlardanmışsınız. Bursa Teknik Üniversitesi'nde yapay zekâ çalışmaları sürüyor.`,
+      math: `<think>123 + 456 = 579</think>\nDenklem: $$\\int_0^1 x^2 \\, dx = \\frac{1}{3}$$ ve $a_1 + 9876$.`,
+      code: `\`\`\`rust\npub fn sum_slice(xs: &[u32]) -> u32 {\n    xs.iter().copied().sum()\n}\n\`\`\``
+    };
+
+    const DOM_NAMES = ["TR", "EN", "CODE", "MATH"];
+    const inputEl = document.getElementById("inputText");
+    const targetEl = document.getElementById("target");
+    const domainEl = document.getElementById("domain");
+    const bosEl = document.getElementById("bos");
+    const eosEl = document.getElementById("eos");
+    const tokensBox = document.getElementById("tokensBox");
+    const chanBody = document.getElementById("chanBody");
+
+    let lastData = null;
+    let selectedIdx = 0;
+    let timer = null;
+
+    function renderPrintable(s) {
+      return s.replace(/\n/g, "↵\n").replace(/\t/g, "→").replace(/ /g, "·");
+    }
+
+    function selectToken(idx) {
+      if (!lastData || !lastData.tokens.length) return;
+      selectedIdx = Math.max(0, Math.min(idx, lastData.tokens.length - 1));
+      const t = lastData.tokens[selectedIdx];
+      document.querySelectorAll(".tok").forEach((el, i) => el.classList.toggle("active", i === selectedIdx));
+      document.getElementById("inspIdx").textContent = `Token #${t.index}`;
+      document.getElementById("inspMeta").textContent =
+        `ID=${t.id} | Alan=${DOM_NAMES[t.domain_id] || t.domain_id} | Bayt=[${t.start}, ${t.end}) | Hex=${t.hex || "-"}`;
+
+      chanBody.innerHTML = lastData.channels.map((ch, c) => {
+        const st = t.statuses[c];
+        const val = t.values[c];
+        const stName = lastData.status_names[st] || st;
+        return `<tr>
+          <td>${ch.id}</td>
+          <td title="${ch.doc}">${ch.name}</td>
+          <td><b>${st === 0 ? val : "-"}</b> <span style="color:var(--muted);font-size:0.72rem">(${val})</span></td>
+          <td><span class="st-pill st-${st}">${stName}</span></td>
+        </tr>`;
+      }).join("");
+    }
+
+    async function runTokenize() {
+      const resp = await fetch("/api/tokenize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: inputEl.value,
+          target: Number(targetEl.value),
+          domain: domainEl.value,
+          bos: bosEl.checked,
+          eos: eosEl.checked,
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        tokensBox.textContent = "Hata: " + (data.error || resp.statusText);
+        return;
+      }
+      lastData = data;
+      document.getElementById("stTokens").textContent = data.n_tokens;
+      document.getElementById("stBytes").textContent = data.n_bytes;
+      document.getElementById("stRatio").textContent = data.bytes_per_token;
+      document.getElementById("stLossless").textContent = data.lossless ? "%100 OK" : "HATA";
+
+      tokensBox.innerHTML = "";
+      data.tokens.forEach((t, i) => {
+        const span = document.createElement("span");
+        const cls = (t.is_special || t.is_think) ? "dom-special" : `dom-${t.domain_id}`;
+        span.className = `tok ${cls}`;
+        span.innerHTML = `<span>${escapeHtml(renderPrintable(t.text))}</span><span class="tid">${t.id}</span>`;
+        span.onclick = () => selectToken(i);
+        tokensBox.appendChild(span);
+      });
+      if (data.tokens.length > 0) selectToken(Math.min(selectedIdx, data.tokens.length - 1));
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      timer = setTimeout(runTokenize, 120);
+    }
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        inputEl.value = PRESETS[btn.dataset.preset];
+        selectedIdx = 0;
+        runTokenize();
+      });
+    });
+
+    [inputEl].forEach((el) => el.addEventListener("input", schedule));
+    [targetEl, domainEl, bosEl, eosEl].forEach((el) => el.addEventListener("change", runTokenize));
+
+    runTokenize();
+  </script>
+</body>
+</html>
