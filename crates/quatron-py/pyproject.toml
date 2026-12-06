@@ -1,0 +1,40 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "quatron-tokenizer"
+version = "0.1.0"
+description = "QuatronTokenizer: Unified lossless causal tokenizer for Turkish (KoktenV2), 22-language Code/Math (Codex), and English with zero-copy NumPy buffers and 20 causal channels"
+readme = "../../README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Muhammed Fatih Şahin" }]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.21"]
+keywords = ["tokenizer", "llm", "nlp", "turkish", "rust", "pyo3", "code-tokenizer"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing",
+]
+
+[project.urls]
+Homepage = "https://github.com/muhamedsahin/Quatron_Tokenizer"
+Repository = "https://github.com/muhamedsahin/Quatron_Tokenizer"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.maturin]
+python-source = "python"
+module-name = "quatron_tokenizer._quatron"
+features = ["pyo3/extension-module"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

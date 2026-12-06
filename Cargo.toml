@@ -1,0 +1,58 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/quatron-kokten",
+    "crates/quatron-codex",
+    "crates/quatron-english",
+    "crates/quatron-core",
+    "crates/quatron-cli",
+    "crates/quatron-py",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+rust-version = "1.87"
+authors = ["Muhammed Fatih Şahin"]
+repository = "https://github.com/muhamedsahin/Quatron_Tokenizer"
+homepage = "https://github.com/muhamedsahin/Quatron_Tokenizer"
+documentation = "https://github.com/muhamedsahin/Quatron_Tokenizer#readme"
+description = "QuatronTokenizer: KoktenV2 (TR) + CodexTokenizer (22-language Code/Math) + EnglishTokenizer (EN) unified, zero-copy, causal Rust + Python tokenizer"
+keywords = ["tokenizer", "llm", "nlp", "turkish", "multilingual"]
+categories = ["text-processing", "science"]
+
+[workspace.dependencies]
+quatron-core = { version = "0.1.0", path = "crates/quatron-core" }
+kokten2 = { package = "quatron-kokten", version = "0.1.0", path = "crates/quatron-kokten" }
+codex-core = { package = "quatron-codex", version = "0.1.0", path = "crates/quatron-codex" }
+english-core = { package = "quatron-english", version = "0.1.0", path = "crates/quatron-english" }
+rayon = "1.12"
+rustc-hash = "2.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+memchr = "2.7"
+smallvec = { version = "1.16", features = ["union", "const_generics", "serde"] }
+unicode-segmentation = "1.13"
+parking_lot = "0.12"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+debug = false
+incremental = false
+panic = "unwind"
+
+[profile.bench]
+inherits = "release"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.test]
+opt-level = 2

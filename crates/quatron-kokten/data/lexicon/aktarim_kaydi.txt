@@ -1,0 +1,23 @@
+SÖZ VARLIĞI AKTARIM KAYDI — 30 KASIM 2026
+
+Proje google-research/turkish-morphology
+Sürüm 83d4b967dc09ff947d15a4b20a81dd328c2c4f81
+Kapsam src/analyzer/lexicon/base dizinindeki 63 TSV veri dosyasının tamamı.
+Kaynak lisansı Apache License 2.0. Tam metin aynı klasörde Apache-2.0.txt.
+Atıf Adnan Öztürel, Tolga Kayadelen ve Işın Demirşahin (2019). A Syntactically Expressive Morphological Analyzer for Turkish. FSMNLP, 65–75.
+https://aclanthology.org/W19-3110/
+https://github.com/google-research/turkish-morphology/tree/83d4b967dc09ff947d15a4b20a81dd328c2c4f81/src/analyzer/lexicon/base
+https://github.com/google-research/turkish-morphology/blob/83d4b967dc09ff947d15a4b20a81dd328c2c4f81/LICENSE
+
+Değişiklik bildirimi
+veri/sozvarligi.txt dosyası ortak başlıklı bir tablo olacak biçimde yeniden düzenlendi. Her satırın başına özgün dosya adı ve o dosyadaki fiziksel satır numarası eklendi. Başlık ve veri arasında boş kayıtlar atlandı. Özgün beş veri alanının içerikleri değiştirilmedi. Dosya başında değişiklik bildirimi bulunur. 47.202 satır, 46.055 farklı root yazımı. Boş satır ve başlık sayıya girmez. Farklı yazım sayımı Unicode karakter dizisini aynen karşılaştırır.
+Teslim edilen birleşik dosyanın SHA-256 özeti
+4dc08f582b9c64fc219fd40cdcddab0d6e88cd4fb7ee1a6eba9289cc7af5fbb4
+
+veri/kok_ve_taban_dizini.txt aynı sürümün daraltılmış görünümüdür. Genel ad, sıfat ve fiil dosyaları seçildi. Aynı yazımlar gruplanıp Türkçe tür açıklamaları ve kaynak bağlantıları eklendi. Sıralama tr-TR kültürüne göredir. 24.847 kaynak bağından 24.459 dizin satırı elde edildi. Kaynak lisansı bu türetilmiş sözlük görünümüne de eşlik eder.
+
+Tekrar edinim ve karşılaştırma
+Sabit sürümdeki dizini aç. Manifestodaki her dosya adını bu dizine göre çöz. Kaynak dosyanın özgün baytlarının SHA-256 özetini ve başlık hariç dolu satırlarının sayısını manifestoyla karşılaştır. İstenen sözcüğün kaynak_dosya ve kaynak_satir alanından özgün beş alanın sırasıyla aynı olduğunu doğrula. Dosya taşıma sırasında otomatik satır sonu değişikliği bayt özetini değiştirir. Lisans kopyasının SHA-256 özeti
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+
+Yerel ek envanteri, çekim tabloları, örnek cümleler ve tasarım belgeleri bu proje için hazırlandı. KTÜ veya TDK metinlerinin toplu kopyasını ya da bir ağaçbankasının cümlelerini içermez. Yerel örnekler için dağıtım lisansı bu planla belirlenmedi.

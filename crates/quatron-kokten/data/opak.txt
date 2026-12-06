@@ -1,0 +1,50 @@
+# Kökten — günümüzde opak (bütün alınan) sözlük girdileri
+# Plan 02, karar 4: "Günümüzde opak taban ... ek benzerliğiyle bölünmez."
+# Bu sözcükler biçimce kök + yapım eki gibi görünse de (zen+ci, kek+lik, çığ+lık)
+# çağdaş anlam ilişkisi kurulamadığı için sözlük doğrulamasıyla bölünmez.
+# Çekim ekleri yine ayrılır: zenciler → zenci+ler.
+inci
+zenci
+keklik
+çığlık
+kalabalık
+eski
+acı
+acıklı
+teselli
+asal
+misel
+ıslık
+arkadaş
+kardaş
+kardeş
+kaygı
+erik
+deli
+dolu
+delik
+feci
+yaban
+yabancı
+gerçek
+seçenek
+gelgeç
+kapkaç
+kıskaç
+yüzgeç
+cebeli
+sucuk
+tomurcuk
+sığırcık
+kızılcık
+badem
+bademcik
+kancık
+salatalık
+gündelik
+rahmetli
+yanlı
+tümce
+sivilce
+kayganç
+yeraltı

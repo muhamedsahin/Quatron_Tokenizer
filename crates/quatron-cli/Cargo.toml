@@ -1,0 +1,24 @@
+[package]
+name = "quatron-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme = "../../README.md"
+description = "QuatronTokenizer CLI (encode, decode, vectors, stream, build-unified, encode-corpus, verify, bench)"
+
+[[bin]]
+name = "quatron"
+path = "src/main.rs"
+
+[dependencies]
+quatron-core.workspace = true
+codex-core.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true

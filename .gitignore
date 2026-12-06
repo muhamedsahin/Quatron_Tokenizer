@@ -1,0 +1,24 @@
+# Rust / Cargo
+/target/
+**/target/
+**/*.rs.bk
+
+# Python / Maturin / Build artifacts
+/dist/
+/dist_linux/
+*.whl
+*.tar.gz
+*.egg-info/
+.eggs/
+build/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Generated data / shard artifacts
+*.k2s
+*.tmp
+.DS_Store
+Thumbs.db

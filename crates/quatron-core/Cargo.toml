@@ -1,0 +1,25 @@
+[package]
+name = "quatron-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme = "../../README.md"
+description = "QuatronTokenizer core: UnifiedVocab (65K/81K/97K), O(1) LUT, causal multi-domain router (TR/EN/Code/Math), 20-channel FiLM adapter, Stream/Checkpoint, KOKTEN2S"
+
+[dependencies]
+kokten2.workspace = true
+codex-core.workspace = true
+english-core.workspace = true
+rayon.workspace = true
+rustc-hash.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+memchr.workspace = true

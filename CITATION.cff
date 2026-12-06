@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "QuatronTokenizer: Unified Lossless Multilingual Morphological-Syntactic Tokenization with Causal FiLM Channels"
+message: "If you use QuatronTokenizer in your research or training pipelines, please cite it using this metadata."
+type: software
+authors:
+  - family-names: "Şahin"
+    given-names: "Muhammed Fatih"
+    affiliation: "Bursa Technical University, Department of Computer Engineering"
+repository-code: "https://github.com/muhamedsahin/Quatron_Tokenizer"
+url: "https://github.com/muhamedsahin/Quatron_Tokenizer"
+license: Apache-2.0
+version: "0.1.0"
+keywords:
+  - tokenizer
+  - turkish-nlp
+  - morphological-tokenization
+  - code-tokenization
+  - llm
+  - rust
+  - pyo3

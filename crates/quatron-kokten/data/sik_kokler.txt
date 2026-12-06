@@ -1,0 +1,672 @@
+# Kökten — sık kök önseli (editoryal başlangıç listesi)
+# Her satır bir sözlük tabanıdır; isteğe bağlı ikinci sütun tür kısıtıdır (ad, fiil, sıfat, sayı, adıl, belirteç, bağlaç).
+# Sıra yaklaşık kullanım yaygınlığıdır (önce en yaygın). Bu liste bir derlem sayımı DEĞİLDİR;
+# derlemden öğrenilen önseller (kokten fit-priors) bu listeyi geçersiz kılar.
+# Amaç: "ev+i+nde" gibi üretken çözümlerin nadir sözlük girdilerine ("evin") yenilmemesi
+# ve türetim doğrulamasının ("seç+im", "iş+le") yalnız yaygın tabanlarda ödüllendirilmesi.
+bir
+ve
+bu
+o	adıl
+de	bağlaç
+da	bağlaç
+ben	adıl
+sen	adıl
+biz	adıl
+siz	adıl
+şu	adıl
+ol	fiil
+et	fiil
+var
+yok
+ne
+gibi
+için
+ile
+çok
+daha
+en
+kadar
+ama
+her
+kendi
+mi
+değil
+yap	fiil
+gel	fiil
+git	fiil
+ver	fiil
+al	fiil
+de	fiil
+bil	fiil
+gör	fiil
+bak	fiil
+iste	fiil
+kal	fiil
+çık	fiil
+bul	fiil
+başla	fiil
+düşün	fiil
+konuş	fiil
+söyle	fiil
+anla	fiil
+yaşa	fiil
+çalış	fiil
+oku	fiil
+yaz	fiil
+sev	fiil
+dur	fiil
+otur	fiil
+kalk	fiil
+gir	fiil
+koy	fiil
+tut	fiil
+aç	fiil
+kapa	fiil
+kapat	fiil
+getir	fiil
+götür	fiil
+bekle	fiil
+sor	fiil
+yürü	fiil
+koş	fiil
+uç	fiil
+düş	fiil
+öl	fiil
+doğ	fiil
+büyü	fiil
+ye	fiil
+iç	fiil
+uyu	fiil
+uyan	fiil
+giy	fiil
+çıkar	fiil
+gönder	fiil
+dön	fiil
+sat	fiil
+öde	fiil
+kazan	fiil
+ara	fiil
+seç	fiil
+kullan	fiil
+öğren	fiil
+öğret	fiil
+göster	fiil
+anlat	fiil
+hatırla	fiil
+unut	fiil
+dinle	fiil
+duy	fiil
+hisset	fiil
+inan	fiil
+san	fiil
+say	fiil
+izle	fiil
+çiz	fiil
+yık	fiil
+kır	fiil
+kes	fiil
+topla	fiil
+böl	fiil
+çek	fiil
+at	fiil
+vur	fiil
+sür	fiil
+taşı	fiil
+gez	fiil
+yüz	fiil
+gül	fiil
+ağla	fiil
+bağır	fiil
+sus	fiil
+yorul	fiil
+pişir	fiil
+piş	fiil
+temizle	fiil
+yıka	fiil
+sil	fiil
+dök	fiil
+doldur	fiil
+bitir	fiil
+bit	fiil
+kur	fiil
+bağla	fiil
+çöz	fiil
+karşıla	fiil
+uğra	fiil
+uzat	fiil
+art	fiil
+azal	fiil
+değiş	fiil
+yetiş	fiil
+yet	fiil
+kork	fiil
+sevin	fiil
+üzül	fiil
+kız	fiil
+şaşır	fiil
+beğen	fiil
+tanı	fiil
+buluş	fiil
+görüş	fiil
+koru	fiil
+sakla	fiil
+geç	fiil
+bırak	fiil
+in	fiil
+bin	fiil
+yat	fiil
+kaldır	fiil
+sok	fiil
+yolla	fiil
+oyna	fiil
+kurtar	fiil
+yakala	fiil
+tat	fiil
+sal	fiil
+kaç	fiil
+uyar	fiil
+dene	fiil
+benze	fiil
+dikkat
+ev
+insan
+adam
+kadın
+çocuk
+kız
+oğul
+anne
+baba
+kardeş
+abla
+abi
+dede
+aile
+arkadaş
+dost
+komşu
+öğretmen
+öğrenci
+doktor
+iş
+para
+yol
+su
+ekmek
+yemek
+et
+süt
+çay
+kahve
+şeker
+tuz
+yağ
+meyve
+sebze
+elma
+ağaç
+çiçek
+gül
+orman
+dağ
+deniz
+göl
+nehir
+kıyı
+ada
+şehir
+köy
+ülke
+dünya
+devlet
+millet
+halk
+toplum
+hükümet
+kanun
+hak
+hukuk
+adalet
+mahkeme
+polis
+asker
+savaş
+barış
+tarih
+kültür
+sanat
+müzik
+resim
+film
+kitap
+defter
+kalem
+okul
+sınıf
+ders
+sınav
+soru
+cevap
+bilgi
+bilim
+teknoloji
+bilgisayar
+telefon
+haber
+gazete
+dergi
+televizyon
+mektup
+söz
+kelime
+cümle
+dil
+ses
+renk
+şekil
+boy
+ad
+isim
+yaş
+kafa
+baş
+yüz
+göz
+kulak
+burun
+ağız
+diş
+el
+kol
+parmak
+ayak
+bacak
+kalp
+kan
+beyin
+vücut
+sağlık
+hasta
+ilaç
+hastane
+oda
+kapı
+pencere
+duvar
+masa
+sandalye
+yatak
+mutfak
+bahçe
+sokak
+cadde
+araba
+otobüs
+tren
+uçak
+gemi
+bisiklet
+istasyon
+yer
+gök
+güneş
+ay
+yıldız
+hava
+rüzgâr
+yağmur
+kar
+bulut
+ateş
+toprak
+taş
+demir
+altın
+cam
+kâğıt
+giysi
+elbise
+ayakkabı
+çanta
+kutu
+şişe
+bardak
+tabak
+kaşık
+bıçak
+saat
+gün
+yıl
+hafta
+zaman
+sabah
+akşam
+gece
+mevsim
+yaz
+kış
+bahar
+hayat
+ölüm
+düşünce
+fikir
+duygu
+sevgi
+aşk
+korku
+umut
+anlam
+sorun
+çözüm
+durum
+konu
+olay
+neden
+sonuç
+amaç
+plan
+proje
+şirket
+pazar
+market
+dükkân
+fiyat
+lira
+ekonomi
+ticaret
+banka
+vergi
+emek
+güç
+enerji
+elektrik
+makine
+motor
+araç
+sistem
+yöntem
+kural
+düzen
+sıra
+grup
+takım
+oyun
+maç
+spor
+futbol
+top
+gol
+müdür
+başkan
+bakan
+lider
+üye
+kurum
+kurul
+meclis
+parti
+seçim
+oy
+karar
+görev
+hizmet
+eğitim
+öğretim
+üniversite
+araştırma
+çalışma
+gelişme
+değişim
+ilişki
+iletişim
+bölge
+alan
+merkez
+dış
+iç
+üst
+alt
+ön
+arka
+yan
+orta
+karşı
+taraf
+kenar
+köşe
+uç
+parça
+bölüm
+kısım
+tür
+çeşit
+örnek
+model
+biçim
+miktar
+sayı
+oran
+derece
+ölçü
+uzunluk
+ağırlık
+hız
+yüz	sayı
+bin
+milyon
+milyar
+iki
+üç
+dört
+beş
+altı
+yedi
+sekiz
+dokuz
+on
+yirmi
+otuz
+kırk
+elli
+altmış
+yetmiş
+seksen
+doksan
+sıfır
+yarım
+çeyrek
+ilk
+son
+tek
+çift
+iyi
+kötü
+güzel
+büyük
+küçük
+uzun
+kısa
+yeni
+eski
+genç
+yaşlı
+sıcak
+soğuk
+hızlı
+yavaş
+kolay
+zor
+doğru
+yanlış
+açık
+kapalı
+temiz
+kirli
+zengin
+fakir
+mutlu
+hazır
+boş
+dolu
+ağır
+hafif
+geniş
+dar
+derin
+yüksek
+alçak
+kalın
+ince
+sert
+yumuşak
+tatlı
+acı
+beyaz
+siyah
+kara
+kırmızı
+mavi
+yeşil
+sarı
+mor
+pembe
+gri
+önemli
+gerekli
+mümkün
+farklı
+özel
+genel
+gerçek
+sağ
+sol
+tam
+eksik
+fazla
+az
+ucuz
+pahalı
+sakin
+sessiz
+akıllı
+deli
+cesur
+nazik
+ünlü
+yerli
+yabancı
+uzak
+yakın
+bütün
+tüm
+bazı
+başka
+diğer
+aynı
+herkes
+şey
+kimse
+hiç
+hep
+artık
+şimdi
+sonra
+önce
+hemen
+bile
+sadece
+yalnız
+belki
+gerçekten
+böyle
+şöyle
+öyle
+nasıl
+niye
+kim
+hangi
+nere
+bura
+ora
+şura
+dün
+bugün
+yarın
+ise
+çünkü
+fakat
+ancak
+veya
+yani
+eğer
+evet
+hayır
+lütfen
+tamam
+merhaba
+yaşam
+dünya
+can
+gönül
+rüya
+yalan
+gerçek
+doğa
+hayvan
+kedi
+köpek
+kuş
+balık
+at
+inek
+koyun
+tavuk
+böcek
+arı
+yemek
+kahvaltı
+şarkı
+dans
+tiyatro
+roman
+şiir
+yazar
+şair
+ressam
+usta
+çırak
+patron
+memur
+avukat
+hemşire
+mühendis
+şoför
+aşçı
+garson
+satıcı
+müşteri
+misafir
+yolcu
+turist
+vatandaş
+kardeş
+eş
+koca
+nişan
+düğün
+bayram
+tatil
+yolculuk
+gezi
+macera
+hikâye
+masal
+efsane
+din
+tanrı
+cami
+kilise
+dua
+namaz
+oruç

@@ -1,0 +1,28 @@
+[package]
+name = "quatron-kokten"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme = "../../README.md"
+description = "Turkish morphological, lossless, causal tokenizer engine (KoktenV2 core) bundled for QuatronTokenizer"
+exclude = ["tests/**", "benches/**", "examples/**"]
+
+[lib]
+name = "kokten2"
+path = "src/lib.rs"
+
+[dependencies]
+rayon.workspace = true
+rustc-hash.workspace = true
+smallvec.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+unicode-segmentation.workspace = true
+parking_lot.workspace = true
+sha2.workspace = true
