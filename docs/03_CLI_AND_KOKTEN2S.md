@@ -4,10 +4,10 @@
 
 Install or build the CLI:
 ```bash
-# From crates.io (once published):
+# Install from crates.io:
 cargo install quatron-cli
 
-# Or from source:
+# Or build from source:
 cargo build --release -p quatron-cli
 ```
 

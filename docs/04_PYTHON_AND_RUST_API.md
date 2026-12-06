@@ -56,7 +56,7 @@ import quatron_tokenizer as qt
 
 ## 2. Rust Crate (`quatron-core`)
 
-Add to `Cargo.toml` (`cargo add quatron-core` once published, or git/path dependency):
+Add to `Cargo.toml` (`cargo add quatron-core`):
 - `QuatronTokenizer::from_builtin_target(65_536)` / `QuatronTokenizer::from_unified_file(path)`
 - `encode_ids(bytes, DomainHint) -> Vec<u32>` / `encode_ids_into(bytes, DomainHint, &mut Vec<u32>)` *(zero allocation in hot loops)*
 - `encode_batch_flat(&[Doc<'_>]) -> (Vec<u32>, Vec<u64>)`
