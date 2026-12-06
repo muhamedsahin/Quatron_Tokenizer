@@ -27,12 +27,22 @@ jobs:
         run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
       - name: Build QuatronTokenizer WebAssembly bundle
         run: |
-          wasm-pack build crates/quatron-wasm --target web --release --out-dir ../../web/pkg --no-typescript
-          rm -f web/pkg/.gitignore
+          wasm-pack build crates/quatron-wasm --target web --release --out-dir ../../web/public/pkg --no-typescript
+          rm -f web/public/pkg/.gitignore
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build Vite web bundle
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: web
+          path: web/dist
 
   deploy:
     environment:
