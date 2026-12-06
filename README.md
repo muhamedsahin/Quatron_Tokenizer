@@ -167,6 +167,20 @@ Full hardware benchmarks (`Windows`, 16 threads, LTO=fat) are available in [benc
 - **Decode:** `1,268 MB/s` (mixed) — `1,591 MB/s` (Rust source code), **100% lossless**.
 - **Memory Footprint:** `61.7 MB` loaded RSS / `99.5 MB` peak RSS (all three engines shared via `Arc`).
 
+### Head-to-Head Comparison (`Quatron 81.9K` vs `tiktoken`)
+
+Reproducible Python batch benchmark ([`bench/compare_tokenizers.py`](bench/compare_tokenizers.py), `Windows`, `encode_batch` vs `encode_ordinary_batch(..., num_threads=8)`, median of 5 runs, 100% lossless round-trip verified):
+
+| Domain | `Quatron` (81.9K) | `tiktoken o200k` (200K) | `tiktoken cl100k` (100K) | `tiktoken r50k` (50K) |
+|---|---:|---:|---:|---:|
+| **Turkish** | **73,471** (3.29 B/tok, **101.2 MB/s**) | 56,320 (4.30 B/tok, 19.4 MB/s) | 81,408 (2.97 B/tok, 18.1 MB/s) | 109,823 (2.20 B/tok, 17.8 MB/s) |
+| **English** | **38,143** (5.48 B/tok, **112.1 MB/s**) | 29,696 (7.04 B/tok, 19.1 MB/s) | 30,208 (6.92 B/tok, 17.0 MB/s) | 33,023 (6.33 B/tok, 18.2 MB/s) |
+| **Code (Py/Rust)** | **126,207** (2.06 B/tok, **109.6 MB/s**) | 72,192 (3.61 B/tok, 20.2 MB/s) | 71,680 (3.63 B/tok, 17.0 MB/s) | 112,895 (2.31 B/tok, 16.9 MB/s) |
+| **Math (LaTeX)** | **81,663** (2.04 B/tok, **81.7 MB/s**) | 64,000 (2.60 B/tok, 14.0 MB/s) | 65,024 (2.56 B/tok, 13.3 MB/s) | 67,327 (2.48 B/tok, 13.8 MB/s) |
+| **Mixed (All)** | **81,279** (2.70 B/tok, **87.3 MB/s**) | 55,552 (3.95 B/tok, 26.9 MB/s) | 62,080 (3.53 B/tok, 22.2 MB/s) | 80,639 (2.72 B/tok, 23.0 MB/s) |
+
+> **Design note:** `QuatronTokenizer` is **3.2×–6.4× faster** than `tiktoken` across all domains and uses **9.8% fewer Turkish tokens than `cl100k_base`** (and **33.1% fewer than `r50k_base`**) with an `81.9K` vocabulary. On Code, Math, and English, Quatron intentionally decomposes roots/affixes and single-digit numbers instead of merging them into opaque multi-digit/multi-token BPE blobs, trading raw token density for compositional generalization and 20-channel causal FiLM conditioning.
+
 ---
 
 ## Citation & License
