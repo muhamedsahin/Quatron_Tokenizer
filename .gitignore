@@ -20,5 +20,6 @@ venv/
 # Generated data / shard artifacts
 *.k2s
 *.tmp
+/web/pkg/
 .DS_Store
 Thumbs.db

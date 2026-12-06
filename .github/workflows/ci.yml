@@ -23,7 +23,7 @@ jobs:
       - name: Clippy
         run: cargo clippy -p quatron-core -p quatron-cli --no-deps --all-targets -- -D warnings
       - name: Rust tests (release)
-        run: cargo test --release --workspace --exclude quatron-py
+        run: cargo test --release --workspace --exclude quatron-py --exclude quatron-wasm
 
   python:
     name: Python Wheel & Tests (${{ matrix.os }})

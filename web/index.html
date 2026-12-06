@@ -1030,6 +1030,22 @@ Formula: $$\frac{1}{2} + 12345$$</textarea>
     let lastData = null;
     let selectedIdx = 0;
     let timer = null;
+    let engineMode = "auto"; // "api" | "wasm" | "auto"
+    let wasmMod = null;
+    let wasmInitPromise = null;
+
+    async function ensureWasm() {
+      if (wasmMod) return wasmMod;
+      if (!wasmInitPromise) {
+        wasmInitPromise = (async () => {
+          const mod = await import("./pkg/quatron_wasm.js");
+          await mod.default();
+          wasmMod = mod;
+          return mod;
+        })();
+      }
+      return wasmInitPromise;
+    }
 
     function escapeHtml(s) {
       return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -1113,24 +1129,59 @@ Formula: $$\frac{1}{2} + 12345$$</textarea>
     }
 
     async function runTokenize() {
-      const resp = await fetch("/api/tokenize", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          text: inputEl.value,
-          target: currentTarget,
-          domain: domainEl.value,
-          bos: bosEl.checked,
-          eos: eosEl.checked,
-        }),
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        tokensBox.textContent = "Error: " + (data.error || resp.statusText);
-        return;
+      let data = null;
+      if (engineMode !== "wasm") {
+        try {
+          const resp = await fetch("/api/tokenize", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              text: inputEl.value,
+              target: currentTarget,
+              domain: domainEl.value,
+              bos: bosEl.checked,
+              eos: eosEl.checked,
+            }),
+          });
+          if (resp.ok) {
+            data = await resp.json();
+            engineMode = "api";
+          } else if (resp.status === 404 || resp.status === 405) {
+            engineMode = "wasm";
+          } else {
+            const errBody = await resp.json().catch(() => ({}));
+            tokensBox.textContent = "Error: " + (errBody.error || resp.statusText);
+            return;
+          }
+        } catch {
+          engineMode = "wasm";
+        }
       }
+
+      if (engineMode === "wasm") {
+        try {
+          if (!wasmMod) {
+            document.getElementById("vocabTag").textContent = "Loading WebAssembly engine...";
+          }
+          const mod = await ensureWasm();
+          const rawJson = mod.tokenize_json(
+            inputEl.value,
+            currentTarget,
+            domainEl.value,
+            bosEl.checked,
+            eosEl.checked
+          );
+          data = JSON.parse(rawJson);
+        } catch (err) {
+          tokensBox.textContent = "WASM Error: " + (err && err.message ? err.message : String(err));
+          return;
+        }
+      }
+
+      if (!data) return;
       lastData = data;
-      document.getElementById("vocabTag").textContent = `quatron-unified-${data.vocab_size} · ${data.vocab_hash}`;
+      const modeLabel = engineMode === "wasm" ? "Browser WASM" : "Local API";
+      document.getElementById("vocabTag").textContent = `quatron-unified-${data.vocab_size} · ${data.vocab_hash} · ${modeLabel}`;
       document.getElementById("stTokens").textContent = data.n_tokens.toLocaleString();
       document.getElementById("stBytes").textContent = data.n_bytes.toLocaleString();
       document.getElementById("stRatio").textContent = data.bytes_per_token;

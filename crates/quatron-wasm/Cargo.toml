@@ -1,0 +1,17 @@
+[package]
+name = "quatron-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "WebAssembly bindings for QuatronTokenizer (runs 100% client-side in browsers / GitHub Pages)"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+quatron-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+wasm-bindgen = "0.2"
